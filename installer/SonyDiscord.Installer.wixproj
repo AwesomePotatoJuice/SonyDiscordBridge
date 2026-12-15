@@ -1,0 +1,13 @@
+﻿<Project Sdk="WixToolset.Sdk/4.0.6">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <ProductVersion Condition="'$(ProductVersion)' == ''">$(Version)</ProductVersion>
+    <OutputName>Sony-XM5-for-Discord-$(ProductVersion)-win-x64</OutputName>
+    <DefineConstants>$(DefineConstants);ProductVersion=$(ProductVersion)</DefineConstants>
+    <PayloadDir Condition="'$(PayloadDir)' == ''">$(MSBuildThisFileDirectory)..\artifacts\payload</PayloadDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <BindPath Include="$(PayloadDir)" />
+  </ItemGroup>
+</Project>

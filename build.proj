@@ -1,0 +1,39 @@
+﻿<Project DefaultTargets="Package">
+  <Import Project="Directory.Build.props" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <ArtifactsDir>$(MSBuildThisFileDirectory)artifacts</ArtifactsDir>
+    <PayloadDir>$(ArtifactsDir)\payload</PayloadDir>
+    <MsiDir>$(ArtifactsDir)\msi</MsiDir>
+    <PackageDir>$(ArtifactsDir)\package\$(Version)</PackageDir>
+    <PackageName>Sony-XM5-for-Discord-$(Version)-win-x64</PackageName>
+    <AppProject>$(MSBuildThisFileDirectory)src\SonyDiscord\SonyDiscord.csproj</AppProject>
+    <WixProject>$(MSBuildThisFileDirectory)installer\SonyDiscord.Installer.wixproj</WixProject>
+    <IconFile>$(MSBuildThisFileDirectory)src\SonyDiscord\Sony-Discord-Round.ico</IconFile>
+    <DotnetRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildToolsPath)', '..', '..'))</DotnetRoot>
+    <DotnetEnvironment>DOTNET_CLI_TELEMETRY_OPTOUT=1;DOTNET_GENERATE_ASPNET_CERTIFICATE=false;DOTNET_ROLL_FORWARD=Major</DotnetEnvironment>
+  </PropertyGroup>
+  <Target Name="Publish">
+    <Error Condition="'$(OS)' != 'Windows_NT'" Text="Build this Windows tray utility on Windows x64." />
+    <Exec EnvironmentVariables="$(DotnetEnvironment)" WorkingDirectory="$(MSBuildThisFileDirectory)"
+          Command="dotnet publish &quot;$(AppProject)&quot; -c $(Configuration) -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -m:1 -o &quot;$(PayloadDir)&quot; --nologo" />
+    <Copy SourceFiles="$(IconFile)" DestinationFolder="$(PayloadDir)" />
+    <Copy SourceFiles="$(DotnetRoot)LICENSE.txt;$(DotnetRoot)ThirdPartyNotices.txt"
+          DestinationFiles="$(PayloadDir)\DotNet-LICENSE.txt;$(PayloadDir)\DotNet-ThirdPartyNotices.txt" />
+    <Exec Condition="'$(RunDesktopSelfTest)' != 'false'" Command="&quot;$(PayloadDir)\SonyDiscord.exe&quot; --self-test" />
+  </Target>
+  <Target Name="Msi" DependsOnTargets="Publish">
+    <Exec EnvironmentVariables="$(DotnetEnvironment)" WorkingDirectory="$(MSBuildThisFileDirectory)"
+          Command="dotnet build &quot;$(WixProject)&quot; -c $(Configuration) -p:ProductVersion=$(Version) -p:PayloadDir=&quot;$(PayloadDir)&quot; -p:OutputPath=&quot;$(MsiDir)&quot; -m:1 --nologo" />
+    <Copy SourceFiles="$(MsiDir)\$(PackageName).msi;$(MSBuildThisFileDirectory)docs\README-RU.txt" DestinationFolder="$(PackageDir)" />
+    <GetFileHash Files="$(PackageDir)\$(PackageName).msi" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="HashedMsi" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(PackageDir)\SHA256SUMS.txt"
+                      Lines="@(HashedMsi->'%(FileHash)  $(PackageName).msi')" Overwrite="true" />
+  </Target>
+  <Target Name="Package" DependsOnTargets="Msi">
+    <ZipDirectory SourceDirectory="$(PackageDir)" DestinationFile="$(ArtifactsDir)\$(PackageName).zip" Overwrite="true" />
+    <Message Text="Distribution: $(ArtifactsDir)\$(PackageName).zip" Importance="high" />
+  </Target>
+</Project>

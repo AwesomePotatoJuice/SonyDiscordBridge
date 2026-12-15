@@ -1,0 +1,32 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Sony XM5 for Discord" Manufacturer="Independent Utility" Version="$(var.ProductVersion)"
+           UpgradeCode="D62CC943-B954-4BAD-AD6B-46EABABAAC5B" Scope="perUser" Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Sony XM5 for Discord is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="AppIcon" SourceFile="Sony-Discord-Round.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="SonyDiscord">
+        <Component Id="AppFiles" Guid="50AC66C7-E2F1-4A93-98D9-3D7423F1925E">
+          <File Id="AppExe" Source="SonyDiscord.exe" KeyPath="yes" />
+          <File Id="RuntimeLicense" Source="DotNet-LICENSE.txt" />
+          <File Id="RuntimeNotices" Source="DotNet-ThirdPartyNotices.txt" />
+          <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        </Component>
+        <Component Id="UserSettings" Guid="DEF5F459-8322-45B9-A11D-7559A7AA8A29">
+          <Shortcut Id="StartMenuLink" Directory="ProgramMenuFolder" Name="Sony XM5 for Discord"
+                    Target="[INSTALLFOLDER]SonyDiscord.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+          <RegistryValue Root="HKCU" Key="Software\IndependentUtility\SonyDiscord" Name="Installed"
+                         Type="integer" Value="1" KeyPath="yes" />
+          <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                         Name="Sony XM5 for Discord" Type="string" Value="&quot;[INSTALLFOLDER]SonyDiscord.exe&quot; --startup" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main" Title="Sony XM5 for Discord" Level="1">
+      <ComponentRef Id="AppFiles" />
+      <ComponentRef Id="UserSettings" />
+    </Feature>
+  </Package>
+</Wix>

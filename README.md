@@ -1,4 +1,4 @@
-﻿# Sony XM5 for Discord
+# Sony XM5 for Discord
 
 [Русский](README.ru.md)
 
@@ -14,7 +14,7 @@ A Windows tray utility that maps the Sony WH-1000XM5 touch gestures to Discord w
 
 ## Install
 
-1. Download the Windows x64 ZIP from [Releases](https://github.com/AwesomePotatoJuice/SonyDiscordBridge/releases), extract it, and open the MSI. The installer is unsigned. It installs for the current user and adds a Start menu shortcut and a tray startup entry. Windows 11 x64 is the tested platform. A separate .NET installation isn't needed.
+1. Download the Windows x64 ZIP from [Releases](https://github.com/AwesomePotatoJuice/SonyDiscordBridge/releases), extract it, and open the MSI. The installer is unsigned. It installs for the current user and adds a Start menu shortcut and a per-user Startup shortcut. At sign-in it starts in the tray. Use **Task Manager → Startup apps → Sony XM5 for Discord** to enable or disable startup. Windows 11 x64 is the tested platform. A separate .NET installation isn't needed.
 2. In Discord Desktop, open **User Settings → Keybinds** and assign **Toggle Mute** to F23 and **Toggle Deafen** to F24. To record those keys, click **Send F23 in 5 sec** or **Send F24 in 5 sec** in the utility, switch to Discord, and start **Record Keybind** before the countdown ends.
 3. Click **Enable gestures**. Click the tray icon to open the window again. Use **Disable gestures** to return Next/Previous to the media player, or **Exit** to stop the utility.
 

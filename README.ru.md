@@ -1,4 +1,4 @@
-﻿# Sony XM5 for Discord
+# Sony XM5 for Discord
 
 [English](README.md)
 
@@ -14,7 +14,7 @@
 
 ## Установка
 
-1. Скачай ZIP для Windows x64 из [Releases](https://github.com/AwesomePotatoJuice/SonyDiscordBridge/releases), распакуй и запусти MSI. Установщик не подписан. Он ставит утилиту для текущей учётки, добавляет ярлык в **Start** и автозапуск в трее. Проверенная платформа — Windows 11 x64. Отдельно ставить .NET не нужно.
+1. Скачай ZIP для Windows x64 из [Releases](https://github.com/AwesomePotatoJuice/SonyDiscordBridge/releases), распакуй и запусти MSI. Установщик не подписан. Он ставит утилиту для текущей учётки, добавляет ярлыки в **Start** и в папку автозагрузки текущего пользователя. При входе утилита запускается в трее. Управление: **Task Manager → Startup apps → Sony XM5 for Discord**. Проверенная платформа — Windows 11 x64. Отдельно ставить .NET не нужно.
 2. В настольном Discord открой **User Settings → Keybinds**. Назначь F23 на **Toggle Mute**, F24 — на **Toggle Deafen**. Чтобы записать эти клавиши, нажми в утилите **Send F23 in 5 sec** или **Send F24 in 5 sec**, переключись в Discord и нажми **Record Keybind** до конца отсчёта.
 3. Нажми **Enable gestures**. Окно открывается кликом по иконке в трее. **Disable gestures** возвращает управление переключением треков плееру, **Exit** завершает утилиту.
 
